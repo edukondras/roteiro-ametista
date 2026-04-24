@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔮 Roteiro — Ametista do Sul</title>
+  <style>
+    :root {
+      --roxo-escuro: #2d1b4e;
+      --roxo-medio: #6b3fa0;
+      --ametista: #9b59b6;
+      --lavanda: #c39bd3;
+      --lavanda-claro: #f0e6ff;
+      --dourado: #d4a017;
+      --verde: #27ae60;
+      --branco: #ffffff;
+      --cinza-claro: #f7f3ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--cinza-claro);
+      color: #333;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(150deg, #1a0a2e 0%, #4a1a7a 45%, #7b2d9e 75%, #b06ac5 100%);
+      color: white;
+      padding: 50px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '💎';
+      font-size: 220px;
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+    .hero .crystal-big { font-size: 3.5em; margin-bottom: 12px; display: block; animation: float 3s ease-in-out infinite; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero h1 {
+      font-size: 2.6em;
+      font-weight: 900;
+      text-shadow: 2px 3px 12px rgba(0,0,0,0.5);
+      letter-spacing: -1px;
+    }
+    .hero .tagline {
+      font-size: 1em;
+      opacity: 0.85;
+      margin: 8px 0 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .hero .badge-dates {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 25px;
+      padding: 10px 24px;
+      font-size: 1em;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+    .hero .sub-info {
+      margin-top: 14px;
+      font-size: 0.82em;
+      opacity: 0.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #1a0a2e;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      border-bottom: 2px solid var(--ametista);
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      display: inline-block;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      padding: 13px 15px;
+      font-size: 0.82em;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: white; }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 28px 16px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--ametista);
+    }
+    .section-title h2 {
+      font-size: 1.45em;
+      color: var(--roxo-escuro);
+    }
+
+    /* ── DAY HEADER ── */
+    .day-header {
+      background: linear-gradient(135deg, var(--roxo-escuro) 0%, var(--roxo-medio) 100%);
+      color: white;
+      padding: 22px 20px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .day-header::after {
+      content: attr(data-emoji);
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 3.5em;
+      opacity: 0.2;
+    }
+    .day-header .day-label {
+      font-size: 0.78em;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      opacity: 0.75;
+    }
+    .day-header h2 {
+      font-size: 1.5em;
+      margin-top: 5px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 18px rgba(107,63,160,0.11);
+      border-left: 4px solid var(--ametista);
+    }
+    .card.gold { border-left-color: var(--dourado); background: linear-gradient(135deg, #fffbf0 0%, white 100%); }
+    .card.green { border-left-color: var(--verde); }
+
+    .card h3 {
+      color: var(--roxo-medio);
+      font-size: 1.05em;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: #555;
+      font-size: 0.9em;
+      line-height: 1.65;
+      margin-bottom: 5px;
+    }
+    .card p:last-of-type { margin-bottom: 0; }
+
+    .card-divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 12px 0;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-waze {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, var(--roxo-medio), var(--ametista));
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 22px;
+      font-size: 0.8em;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-right: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn-waze:hover { opacity: 0.85; }
+
+    .btn-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #1e8449, #27ae60);
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 22px;
+      font-size: 0.8em;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-right: 6px;
+    }
+
+    /* ── FUN FACTS GRID ── */
+    .fun-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .fun-fact {
+      background: white;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(107,63,160,0.09);
+    }
+    .fun-fact .ff-icon { font-size: 2em; }
+    .fun-fact .ff-val { font-weight: 800; color: var(--roxo-escuro); font-size: 1.05em; margin: 4px 0 2px; }
+    .fun-fact .ff-lbl { color: #999; font-size: 0.75em; }
+
+    /* ── PRICE BADGES ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 10px;
+      font-size: 0.8em;
+      font-weight: 700;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .badge-green { background: #e8f5e9; color: #1b7a32; }
+    .badge-orange { background: #fff3e0; color: #bf6000; }
+    .badge-purple { background: var(--lavanda-claro); color: var(--roxo-escuro); }
+
+    /* ── TIMELINE ── */
+    .timeline { padding-left: 30px; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--ametista), var(--lavanda));
+    }
+    .tl-item { position: relative; margin-bottom: 14px; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -26px; top: 4px;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--ametista);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--ametista);
+    }
+    .tl-time { font-weight: 700; color: var(--ametista); font-size: 0.85em; }
+    .tl-desc { color: #555; font-size: 0.88em; margin-top: 1px; }
+
+    /* ── HOSPEDES ── */
+    .hospede-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--lavanda-claro);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 7px;
+    }
+    .hospede-row .nome { font-weight: 700; color: var(--roxo-escuro); font-size: 0.9em; }
+    .hospede-row .quarto { color: #777; font-size: 0.8em; margin-top: 2px; }
+    .hospede-row .valor { font-weight: 800; color: var(--roxo-medio); font-size: 1em; }
+
+    /* ── PRICES TABLE ── */
+    .price-grid {
+      background: var(--lavanda-claro);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .price-grid .pg-title { font-weight: 700; color: var(--roxo-escuro); font-size: 0.9em; margin-bottom: 8px; }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85em;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(155,89,182,0.12);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row .pr-item { color: #555; }
+    .price-row .pr-val { font-weight: 700; color: var(--roxo-escuro); }
+
+    /* ── IMAGE PLACEHOLDER ── */
+    .img-ph {
+      width: 100%;
+      height: 170px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5em;
+    }
+
+    /* ── TIPS ── */
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: white;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .tip .t-icon { font-size: 1.6em; flex-shrink: 0; }
+    .tip p { font-size: 0.9em; color: #555; line-height: 1.55; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--roxo-escuro);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 36px 16px;
+      font-size: 0.85em;
+    }
+    footer .fc { font-size: 2.2em; letter-spacing: 6px; margin-bottom: 12px; }
+
+    /* ── ALERT ── */
+    .alert {
+      background: #fff8e1;
+      border-left: 4px solid #f39c12;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88em;
+      color: #7a5000;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ██████████ HERO ██████████ -->
+<div class="hero">
+  <span class="crystal-big">🔮</span>
+  <h1>Ametista do Sul</h1>
+  <p class="tagline">✨ Capital Mundial da Ametista · Rio Grande do Sul ✨</p>
+  <div class="badge-dates">📅 30 de Abril → 03 de Maio</div>
+  <p class="sub-info">Noroeste Gaúcho · 438 km de Porto Alegre · ~430 km de Curitiba</p>
+</div>
+
+<!-- ██████████ NAVIGATION ██████████ -->
+<nav>
+  <a href="#sobre">🏔️ Sobre</a>
+  <a href="#hospedagem">🏨 Hotel</a>
+  <a href="#dia1">Dia 1</a>
+  <a href="#dia2">Dia 2</a>
+  <a href="#dia3">Dia 3</a>
+  <a href="#retorno">🏠 Volta</a>
+  <a href="#restaurantes">🍽️ Comer</a>
+  <a href="#dicas">💡 Dicas</a>
+</nav>
+
+<!-- ██████████ SOBRE A CIDADE ██████████ -->
+<section class="section" id="sobre">
+  <div class="section-title">
+    <span style="font-size:1.6em">🏔️</span>
+    <h2>Sobre a Cidade</h2>
+  </div>
+
+  <div class="fun-facts">
+    <div class="fun-fact">
+      <div class="ff-icon">🚗</div>
+      <div class="ff-val">~430 km</div>
+      <div class="ff-lbl">de Curitiba (7–8h)</div>
+    </div>
+    <div class="fun-fact">
+      <div class="ff-icon">👥</div>
+      <div class="ff-val">7.600</div>
+      <div class="ff-lbl">habitantes</div>
+    </div>
+    <div class="fun-fact">
+      <div class="ff-icon">💎</div>
+      <div class="ff-val">75%</div>
+      <div class="ff-lbl">economia em ametista</div>
+    </div>
+    <div class="fun-fact">
+      <div class="ff-icon">🌍</div>
+      <div class="ff-val">#1 Mundo</div>
+      <div class="ff-lbl">maior jazida de ametista</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💡 Você sabia?</h3>
+    <p>💜 Quem nasce em Ametista do Sul é chamado de <strong>Ametistense</strong>!</p>
+    <p>📅 A cidade foi emancipada em <strong>1988</strong>. Antes era localidade de São Gabriel, pertencente ao município de Planalto.</p>
+    <p>🔬 A ametista é uma variedade de <strong>quartzo</strong> com sua coloração roxa característica causada por traços de ferro e irradiação natural na rocha.</p>
+  </div>
+
+  <div class="alert">
+    ⚠️ <strong>Importante:</strong> A maioria do comércio fecha por volta das <strong>17h</strong>. Planejem bem os horários de passeios e compras!
+  </div>
+</section>
+
+<!-- ██████████ HOSPEDAGEM ██████████ -->
+<section class="section" id="hospedagem">
+  <div class="section-title">
+    <span style="font-size:1.6em">🏨</span>
+    <h2>Hospedagem</h2>
+  </div>
+
+  <!-- BELVEDERE -->
+  <div class="card gold">
+    <div class="img-ph" style="background: linear-gradient(135deg, #1a0a2e, #4a1a7a);">🏊</div>
+    <h3>🌟 Complexo Belvedere Mina</h3>
+    <p><strong>Noite 1:</strong> 30/04 → 01/05</p>
+    <p>Um dos complexos mais únicos do Brasil: <strong>piscina subterrânea com bordas de rocha basáltica</strong> dentro de uma mina desativada de ametista, água aquecida a ~30°C — disponível o ano todo!</p>
+    <p>🍽️ Também conta com um <strong>restaurante subterrâneo a 70 metros de profundidade</strong>, com mesas esculpidas na própria rocha.</p>
+    <p>🎢 Atividades: Tirolesa, boliche, piscinas externas e toboágua</p>
+    <p>⏰ Check-in a partir das 14h | Check-out até 11h | Piscina até 17h</p>
+    <p>📍 Estrada Planalto, 600 — Centro</p>
+
+    <a class="btn-waze" href="https://waze.com/ul?q=Estrada+Planalto+600+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+    <a class="btn-tel" href="tel:+5555999376882">📞 (55) 99937-6882</a>
+
+    <hr class="card-divider">
+    <p style="font-weight:700; color: var(--roxo-escuro); margin-bottom:8px; font-size:0.9em">🛏️ Quartos:</p>
+    <div class="hospede-row">
+      <div>
+        <div class="nome">👫 Josiane &amp; Eduardo</div>
+        <div class="quarto">Basalto com hidromassagem</div>
+      </div>
+      <div class="valor">R$ 600</div>
+    </div>
+    <div class="hospede-row">
+      <div>
+        <div class="nome">👫 Rosane &amp; Antônio</div>
+        <div class="quarto">Basalto sem hidromassagem</div>
+      </div>
+      <div class="valor">R$ 550</div>
+    </div>
+    <div class="hospede-row">
+      <div>
+        <div class="nome">👫 Bianca &amp; Lucas</div>
+        <div class="quarto">Basalto sem hidromassagem</div>
+      </div>
+      <div class="valor">R$ 550</div>
+    </div>
+    <p style="margin-top:10px; font-size:0.8em; color:#888">✅ Josiane já pagou os 30% de sinal de todos os quartos.</p>
+  </div>
+
+  <!-- AIRBNB -->
+  <div class="card">
+    <div class="img-ph" style="background: linear-gradient(135deg, #2a1a5e, #5a3a9a);">🏠</div>
+    <h3>🏠 Apartamento Ametista Minerais (Airbnb)</h3>
+    <p><strong>Noites 2 e 3:</strong> 01/05 → 03/05</p>
+    <p>👤 Anfitriã: <strong>Lucimara</strong></p>
+    <p>🛏️ Apartamento: 4 pessoas | Chalê separado: Josiane &amp; Eduardo</p>
+    <p>💰 Total: <strong>R$ 1.393,00</strong> — Josiane já pagou tudo.</p>
+    <p>📍 Av. Brasil, 1104</p>
+
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Brasil+1104+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+    <a class="btn-tel" href="tel:+5555996702307">📞 (55) 99670-2307</a>
+  </div>
+</section>
+
+<!-- ██████████ DIA 1 ██████████ -->
+<section class="section" id="dia1">
+  <div class="day-header" data-emoji="🚗">
+    <div class="day-label">Dia 1 · Quinta-feira · 30/04</div>
+    <h2>Partida de Curitiba! 🚀</h2>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ Cronograma da Viagem</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">05:00</div>
+        <div class="tl-desc">🚗 Saída de Curitiba</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">~09:00</div>
+        <div class="tl-desc">☕ Parada para café</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">~12:30 / 13:00</div>
+        <div class="tl-desc">🍽️ Parada para almoço</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">~14:00 / 15:00</div>
+        <div class="tl-desc">🏁 Chegada em Ametista do Sul!</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">14:00 em diante</div>
+        <div class="tl-desc">🏨 Check-in no Complexo Belvedere</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">Até 17:00</div>
+        <div class="tl-desc">🏊 Curtir a piscina subterrânea!</div>
+      </div>
+    </div>
+    <p style="font-size:0.8em; color:#aaa; margin-top:10px">⏱️ ~430 km · 7 a 8 horas de viagem</p>
+  </div>
+
+  <div class="card gold">
+    <div class="img-ph" style="background: linear-gradient(135deg, #0d0622, #3b0f6e);">🏊‍♀️</div>
+    <h3>🏊 Piscina Subterrânea — Belvedere</h3>
+    <p>A estrela do complexo: piscina com bordas naturais de rocha basáltica, dentro de uma <strong>mina desativada de ametista</strong>. Água aquecida e ambiente único que você não vai esquecer!</p>
+    <p>🍽️ Aproveite também o <strong>Café Subterrâneo</strong> — jantar a 70 metros de profundidade com decoração natural na rocha.</p>
+    <p>📍 Estrada Planalto, 600 — Centro</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Estrada+Planalto+600+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+  </div>
+</section>
+
+<!-- ██████████ DIA 2 ██████████ -->
+<section class="section" id="dia2">
+  <div class="day-header" data-emoji="⛏️">
+    <div class="day-label">Dia 2 · Sexta-feira · 01/05 — Feriado!</div>
+    <h2>Dia do Trabalhador 🎉</h2>
+  </div>
+
+  <div class="card">
+    <h3>🌅 Manhã: Último dia no Belvedere</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">06:45 – 09:00</div>
+        <div class="tl-desc">🥐 Café da manhã incluso no hotel</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">Até 11:00</div>
+        <div class="tl-desc">🛏️ Nos quartos até o check-out</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:00</div>
+        <div class="tl-desc">🍽️ Almoço dentro do Complexo Belvedere</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">Até 13:30</div>
+        <div class="tl-desc">🎳 Aproveitar piscinas, tirolesa e boliche</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="img-ph" style="background: linear-gradient(135deg, #0d2200, #2a6010);">⛏️</div>
+    <h3>⛏️ Geoparque Subterrâneo</h3>
+    <p>Inaugurado em dezembro de 2023! Um dos passeios mais completos da região, a <strong>40 metros abaixo da superfície</strong>, nas antigas galerias de uma mina de ametista.</p>
+    <p>🍽️ Tem restaurante subterrâneo próprio — com piscina também!</p>
+    <p>📍 Rua Rui Barbosa, 1176 — Bairro Aparício Ribeiro</p>
+
+    <div class="price-grid">
+      <div class="pg-title">📦 Combos (mais em conta!)</div>
+      <div class="price-row">
+        <span class="pr-item">Combo Interno — Museu + Memorial + Garimpo</span>
+        <span class="pr-val">R$ 55</span>
+      </div>
+      <div class="price-row">
+        <span class="pr-item">Combo Externo — Bike Aérea + Carreta + Balanço</span>
+        <span class="pr-val">R$ 70</span>
+      </div>
+    </div>
+
+    <div class="price-grid" style="background: #f5f5f5;">
+      <div class="pg-title" style="color:#555">🎫 Ingressos individuais</div>
+      <div class="price-row">
+        <span class="pr-item">⛏️ Garimpo das Ametistas</span>
+        <span class="pr-val">R$ 30</span>
+      </div>
+      <div class="price-row">
+        <span class="pr-item">🏛️ Memorial do Garimpo</span>
+        <span class="pr-val">R$ 15</span>
+      </div>
+      <div class="price-row">
+        <span class="pr-item">🚂 Passeio de Carreta</span>
+        <span class="pr-val">R$ 25</span>
+      </div>
+      <div class="price-row">
+        <span class="pr-item">🔬 Museu da Mineralogia</span>
+        <span class="pr-val">R$ 25</span>
+      </div>
+      <div class="price-row">
+        <span class="pr-item">🚴 Bike Aérea</span>
+        <span class="pr-val">R$ 50</span>
+      </div>
+      <div class="price-row">
+        <span class="pr-item">🌀 Balanço do Infinito</span>
+        <span class="pr-val">R$ 15</span>
+      </div>
+    </div>
+
+    <a class="btn-waze" href="https://waze.com/ul?q=Rua+Rui+Barbosa+1176+Aparicio+Ribeiro+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+  </div>
+
+  <div class="card">
+    <div class="img-ph" style="background: linear-gradient(135deg, #3a2000, #7a5010);">🚌</div>
+    <h3>🚌 Rota Bug Tur</h3>
+    <p>Um passeio temático por ambientes externos e internos, túneis históricos e o centro da cidade — tudo com guia e muita história!</p>
+    <p>💰 <strong>R$ 75,00</strong> por pessoa</p>
+    <p>⏰ Das 9h às 11h  <em>ou</em>  Das 13h às 17h</p>
+    <p>👤 Contato: Samoel Geraldi</p>
+    <p>📍 Rua Rui Barbosa, 1176 — Bairro Aparício Ribeiro</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Rua+Rui+Barbosa+1176+Aparicio+Ribeiro+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+    <a class="btn-tel" href="tel:+5555996243354">📞 (55) 99624-3354</a>
+  </div>
+
+  <div class="card">
+    <h3>🏛️ Se der tempo: Centro da Cidade</h3>
+
+    <p><strong>⛪ Igreja Matriz São Gabriel</strong></p>
+    <p>Bela igreja histórica com <strong>torre e mirante</strong> — a vista lá de cima vale!</p>
+    <p>⏰ Seg a Sáb: 8h–11h20 e 13h–17h30 | Dom: 9h30–11h30 e 13h15–17h30</p>
+    <p>🙏 Missas: Sexta 19h · Sábado 19h · Domingo 8h30</p>
+    <p>✅ Visita gratuita <span class="badge badge-orange">📸 Foto interna: R$ 5</span> <span class="badge badge-orange">🗼 Mirante: R$ 10</span></p>
+
+    <hr class="card-divider">
+
+    <p><strong>🔺 Pirâmide Esotérica</strong></p>
+    <p>Um monumento esotérico único e fotogênico bem no coração da cidade. Entrada gratuita!</p>
+    <p>📍 Rua Guaporé, 86 — Centro</p>
+
+    <hr class="card-divider">
+
+    <p><strong>🌳 Praça Central</strong></p>
+    <p>📍 Av. Brasil, 234</p>
+
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Brasil+234+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Praça no Waze</a>
+    <a class="btn-tel" href="tel:+5151996198151">📞 (51) 99619-8151</a>
+  </div>
+
+  <div class="card green">
+    <h3>🌙 Noite: Check-in no Airbnb + Jantar</h3>
+    <p>🏠 Check-in no <strong>Apartamento Ametista Minerais</strong> — Av. Brasil, 1104</p>
+    <hr class="card-divider">
+    <p>🍔 <strong>Sugestão de jantar: Boliche Ametista!</strong></p>
+    <p>Hambúrgueres artesanais + pistas de boliche = noite perfeita em grupo!</p>
+    <p>📍 Av. Brasil, 725 | ⏰ Das 18h30 às 23h30</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Brasil+725+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+  </div>
+</section>
+
+<!-- ██████████ DIA 3 ██████████ -->
+<section class="section" id="dia3">
+  <div class="day-header" data-emoji="🛍️">
+    <div class="day-label">Dia 3 · Sábado · 02/05</div>
+    <h2>Pedras, Compras &amp; Vinho 🍷</h2>
+  </div>
+
+  <div class="card gold">
+    <h3>🥐 Café da manhã: Padaria São Gabriel</h3>
+    <p>O programa mais tradicional de Ametista do Sul! Acorde cedo, vá a pé até a padaria e comece o sábado do jeito certo.</p>
+    <p>📍 Rua Tapajós, 88 — Centro</p>
+    <p>⏰ Seg a Sáb: 7h às 19h | Dom: 7h às 11h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Rua+Tapajos+88+Centro+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+  </div>
+
+  <div class="card">
+    <div class="img-ph" style="background: linear-gradient(135deg, #1a1060, #3a2a9a);">💎</div>
+    <h3>💎 LP Minerais do Brasil</h3>
+    <p>Uma das melhores lojas de minerais da região. Ótima pedida para quem quer levar uma lembrança especial, de geodos a joias brutas.</p>
+    <p>📍 Av. Bento Gonçalves, 1900</p>
+    <p>⏰ Das 8h30 às 13h30</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Bento+Goncalves+1900+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+  </div>
+
+  <div class="card">
+    <h3>🛍️ Shopping das Pedras</h3>
+    <p>O paraíso dos cristais! Dezenas de lojas reunidas com ametistas, quartzo, ágata, citrino e muito mais — para todos os gostos e bolsos.</p>
+    <p>📍 Av. Bento Gonçalves, 123</p>
+    <p>⏰ Seg a Dom: 8h30 às 17h | Sáb: 9h às 18h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Bento+Goncalves+123+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+  </div>
+
+  <div class="card">
+    <h3>🍽️ Almoço: Garimpo Restaurante</h3>
+    <p>Um dos restaurantes mais queridos da cidade, com culinária típica gaúcha. Ideal para o almoço do sábado!</p>
+    <p>📍 R. Ver. Jorge Luiz Bassi — Bairro Aparecida</p>
+    <p>⏰ Ter a Sex: 9h30–13h30 | Sáb e Dom: 9h30–14h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Rua+Vereador+Jorge+Luiz+Bassi+Aparecida+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+  </div>
+
+  <div class="card">
+    <h3>⛏️ Garimpo em Atividade (se der tempo!)</h3>
+    <p>Fica no caminho e é uma experiência incrível: ver um garimpo real de ametista funcionando com os garimpeiros na ativa.</p>
+    <p>📍 Linha da Curta, S/N — Interior</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Linha+da+Curta+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+    <a class="btn-tel" href="tel:+5555996826457">📞 (55) 99682-6457</a>
+  </div>
+
+  <div class="card gold">
+    <div class="img-ph" style="background: linear-gradient(135deg, #0d2200, #1e6000);">🍷</div>
+    <h3>🍷 Vinícola Ametista — O grand finale do dia!</h3>
+    <p>Fundada em 2009, a Vinícola Ametista cultiva suas uvas em solo pedregoso e super mineralizado. O grande diferencial: <strong>300 metros de galerias subterrâneas</strong> onde os vinhos envelhecem rodeados por cristais de ametista incrustados no basalto!</p>
+    <p>🌅 O passeio termina com um <strong>pôr do sol espetacular</strong> — perfeito pro fim do sábado.</p>
+    <p>Inclui: tour nas galerias subterrâneas + degustação de vinhos</p>
+    <p>💰 <strong>R$ 40,00</strong> por pessoa | ⏱️ Duração: ~1 hora</p>
+    <p>📍 RS-591, km 10</p>
+    <p>⏰ Seg a Dom: 8h30–11h30 e 13h–18h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=RS-591+km+10+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Abrir no Waze</a>
+    <a class="btn-tel" href="tel:+555537521066">📞 (55) 3752-1066</a>
+  </div>
+
+  <div class="card green">
+    <h3>🌙 Jantar do Sábado</h3>
+    <p>🍖 <strong>Sugestão: Restaurante Deke</strong> — favorito dos locais para o jantar!</p>
+    <p>📍 Av. Brasil, 341 — Centro</p>
+    <p>⏰ Abre às 17h30</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Brasil+341+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+    <a class="btn-tel" href="tel:+5555997236985">📞 (55) 99723-6985</a>
+  </div>
+</section>
+
+<!-- ██████████ RETORNO ██████████ -->
+<section class="section" id="retorno">
+  <div class="day-header" data-emoji="🏠">
+    <div class="day-label">Dia 4 · Domingo · 03/05</div>
+    <h2>Volta para Curitiba 🚗</h2>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ Cronograma de Retorno</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:00</div>
+        <div class="tl-desc">☀️ Acordar</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">07:20 – 07:50</div>
+        <div class="tl-desc">🥐 Café rápido na padaria ou no Airbnb</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:00</div>
+        <div class="tl-desc">🚗 Na estrada!</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:45 / 12:00</div>
+        <div class="tl-desc">🍽️ Parada 1 — Almoço</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">15:30 / 16:00</div>
+        <div class="tl-desc">☕ Parada 2 — Café da tarde</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:00 – 18:30</div>
+        <div class="tl-desc">🏁 Chegada em Curitiba!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ██████████ RESTAURANTES ██████████ -->
+<section class="section" id="restaurantes">
+  <div class="section-title">
+    <span style="font-size:1.6em">🍽️</span>
+    <h2>Restaurantes &amp; Cafés</h2>
+  </div>
+
+  <div class="card">
+    <h3>🎳 Boliche Ametista</h3>
+    <p>Hambúrgueres artesanais + pistas de boliche. Combinação perfeita para curtir a noite em grupo!</p>
+    <p>📍 Av. Brasil, 725</p>
+    <p>⏰ Das 18h30 às 23h30</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Brasil+725+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+  </div>
+
+  <div class="card">
+    <h3>🍖 Restaurante Deke</h3>
+    <p>📍 Av. Brasil, 341 — Centro</p>
+    <p>⏰ Abre às 17h30</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Brasil+341+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+    <a class="btn-tel" href="tel:+5555997236985">📞 (55) 99723-6985</a>
+  </div>
+
+  <div class="card">
+    <h3>☕ Pedra Café</h3>
+    <p>📍 Av. Bento Gonçalves, 1568</p>
+    <p>⏰ Das 11h às 22h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Bento+Goncalves+1568+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+    <a class="btn-tel" href="tel:+5555999326185">📞 (55) 99932-6185</a>
+  </div>
+
+  <div class="card">
+    <h3>🍣🍕 Artiza Gourmet</h3>
+    <p>A fusão mais surpreendente: culinária oriental (sushi) + pizzas artesanais. Muito elogiado pelos moradores locais!</p>
+    <p>📍 Rua Tapajós, 200 — Centro</p>
+    <p>⏰ Abre às 19h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Rua+Tapajos+200+Centro+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+  </div>
+
+  <div class="card">
+    <h3>🥐 Padaria São Gabriel</h3>
+    <p>O café da manhã mais tradicional da cidade!</p>
+    <p>📍 Rua Tapajós, 88 — Centro</p>
+    <p>⏰ Seg a Sáb: 7h–19h | Dom: 7h–11h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Rua+Tapajos+88+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+  </div>
+
+  <div class="card">
+    <h3>🥐 Padaria Contágio</h3>
+    <p>📍 Av. Brasil, 1164</p>
+    <p>⏰ Das 7h às 19h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Brasil+1164+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+    <a class="btn-tel" href="tel:+555599906977">📞 (55) 99906-9777</a>
+  </div>
+
+  <div class="card">
+    <h3>☕ Cafeteria Di Cesar</h3>
+    <p>Uma das poucas opções que funcionam até mais tarde — ótima para um café noturno!</p>
+    <p>📍 Rua Itapagé, 53</p>
+    <p>⏰ Das 7h às 22h</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Rua+Itapague+53+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+    <a class="btn-tel" href="tel:+555599967362">📞 (55) 99967-3625</a>
+  </div>
+
+  <div class="card">
+    <h3>🥩 Parrilha Garimpo</h3>
+    <p>📍 Av. Bento Gonçalves, 736</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Avenida+Bento+Goncalves+736+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+    <a class="btn-tel" href="tel:+5555936184513">📞 (55) 93618-4513</a>
+  </div>
+
+  <div class="card">
+    <h3>🍽️ Restaurante do Geoparque Subterrâneo</h3>
+    <p>Ao lado do Geoparque. Tem piscina e é perfeito para almoçar antes ou depois da visita!</p>
+    <p>📍 Rua Rui Barbosa, 1176 — Bairro Aparício Ribeiro</p>
+    <a class="btn-waze" href="https://waze.com/ul?q=Rua+Rui+Barbosa+1176+Aparicio+Ribeiro+Ametista+do+Sul+RS&navigate=yes" target="_blank">📍 Waze</a>
+  </div>
+</section>
+
+<!-- ██████████ DICAS ██████████ -->
+<section class="section" id="dicas">
+  <div class="section-title">
+    <span style="font-size:1.6em">💡</span>
+    <h2>Dicas &amp; Observações</h2>
+  </div>
+
+  <div class="tip">
+    <span class="t-icon">👙</span>
+    <p><strong>Roupa de banho para todos os dias!</strong> Vários restaurantes, atrações e até o Geoparque têm piscina — você vai se arrepender de não ter levado.</p>
+  </div>
+
+  <div class="tip">
+    <span class="t-icon">🌾</span>
+    <p><strong>Leve barrinhas de cereal</strong> ou salgadinhos para o carro. A viagem é longa e os postos de serviço podem ser esparsos no trecho gaúcho.</p>
+  </div>
+
+  <div class="tip">
+    <span class="t-icon">🦟</span>
+    <p><strong>Repelente todos os dias!</strong> A cidade é completamente cercada de mata nativa e vegetação — o repelente é indispensável, especialmente ao entardecer.</p>
+  </div>
+
+  <div class="tip">
+    <span class="t-icon">⏰</span>
+    <p><strong>Atenção aos horários!</strong> O comércio em geral fecha às 17h. Planeje compras de pedras e visitas às lojas com antecedência.</p>
+  </div>
+
+  <div class="tip">
+    <span class="t-icon">💎</span>
+    <p><strong>Na hora de comprar pedras:</strong> pesquise em mais de uma loja. O Shopping das Pedras e a LP Minerais têm opções variadas. Negocie — é esperado!</p>
+  </div>
+
+  <div class="tip">
+    <span class="t-icon">🔋</span>
+    <p><strong>Carregador portátil (powerbank):</strong> dentro das minas e geoparques não há tomadas. Deixe o celular cheio antes de entrar!</p>
+  </div>
+
+  <div class="tip">
+    <span class="t-icon">👟</span>
+    <p><strong>Sapato fechado e confortável</strong> para visitar as minas e o Geoparque. O chão nas galerias pode ser irregular e úmido.</p>
+  </div>
+</section>
+
+<!-- ██████████ FOOTER ██████████ -->
+<footer>
+  <div class="fc">💎 🔮 💜 ✨ 💎</div>
+  <p style="font-size:1em; font-weight:700; color:white; margin-bottom:6px">Boa viagem, turma! 🚗✨</p>
+  <p>Ametista do Sul · Rio Grande do Sul · Brasil</p>
+  <p style="margin-top:16px; opacity:0.45; font-size:0.8em">30 de Abril a 03 de Maio · Noroeste Gaúcho</p>
+</footer>
+
+</body>
+</html>
